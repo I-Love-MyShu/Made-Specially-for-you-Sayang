@@ -1,0 +1,718 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FDF8F6" />
+  <!--
+    CUSTOMIZE: Update the page title with her name or a quiet title.
+  -->
+  <title>For My Love</title>
+
+  <!-- Refined editorial font pairing: Lora (serif) + Inter (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle top reading progress hairline -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="reading-progress-bar"></div>
+  </div>
+
+  <!-- =========================================================
+       2-SONG AMBIENT PLAYLIST (Autoplay on load + gesture fallback)
+       1. Place "song-1.mp3" and "song-2.mp3" in this root folder, or
+          update the filenames in data-playlist below (and/or script.js).
+       2. To remove audio completely, delete this <audio> and #audio-toggle.
+       ========================================================= -->
+  <audio
+    id="ambient-audio"
+    preload="metadata"
+    data-playlist="our song.mp3, song i think of u.mp3"
+  >
+    <source src="song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button
+    type="button"
+    class="scroll-top-btn"
+    id="scroll-top-btn"
+    aria-label="Scroll back to the top to reread"
+  >
+    <span aria-hidden="true">&uarr;</span>
+    <span>Take my hand and let's start back</span>
+  </button>
+
+  <button
+    type="button"
+    class="audio-toggle"
+    id="audio-toggle"
+    aria-pressed="false"
+    aria-label="Toggle ambient background audio"
+  >
+    <span class="audio-toggle__bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span class="audio-toggle__label" id="audio-toggle-label">Laungan Cinta</span>
+  </button>
+
+  <main>
+    <!-- =========================================================
+         1. HERO SECTION
+         Quiet, understated opening.
+         ========================================================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <p class="eyebrow reveal">A sincere apology note</p>
+
+        <!-- CUSTOMIZE: Replace with her name -->
+        <h1 class="hero__title reveal" id="hero-title">MyShu Masham,</h1>
+
+        <!-- CUSTOMIZE: Edit the subtitle if you'd like to personalize the phrasing -->
+        <p class="hero__subtitle reveal">
+          Over the past 2 years and 9 months of knowing each other, you’ve given me so much patience,
+          warmth and real affection. You, MyShu sayang have tought me how to love unconditionally. Forgive me babe <3
+        </p>
+
+        <a href="#letter" class="scroll-cue reveal" aria-label="Scroll to read the letter">
+          <span class="scroll-cue__text">Scroll to read</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. THE CORE APOLOGY (INTERACTIVE LETTER)
+         Distraction-free reading container with clear placeholders.
+         ========================================================= -->
+    <section class="section letter-section" id="letter" aria-labelledby="letter-heading">
+      <div class="container">
+        <article class="letter-card reveal">
+          <header class="letter-card__header">
+            <span class="section-label">01 &mdash; What I need to say</span>
+            <h2 class="section-heading" id="letter-heading">
+              Taking full responsibility
+            </h2>
+          </header>
+
+          <div class="letter-card__body">
+            <!-- CUSTOMIZE: Opening context -->
+            <p class="letter-paragraph">
+              This could means nothing to u but I built this quiet space because you deserved more care than I
+              showed and I wanted to put my words somewhere calm where you can read
+              them on your own terms. Just so u know you can always reread everything and I HOPE that you would FORGIVE me sayang. I love you mommyShu.
+            </p>
+
+            <!-- CUSTOMIZE: Replace [ACKNOWLEDGE WHAT WENT WRONG] with an honest, specific acknowledgment -->
+            <div class="letter-placeholder">
+              <span class="letter-placeholder__tag">Accountability</span>
+              <p class="letter-paragraph">
+                I regret for the things I said to you regardings your family. I should know better to exclude them from our argument. Maybe I shouldn't be upset of you barking in the first place. Knowing that I always see the ending of me being upset.
+              </p>
+            </div>
+
+            <!-- CUSTOMIZE: Replace [WRITE SPECIFIC APOLOGY HERE] with your sincere apology -->
+            <div class="letter-placeholder">
+              <span class="letter-placeholder__tag">My apology</span>
+              <p class="letter-paragraph">
+                Anyih tau that I should've never said what i said. I should exclude your family from the argument that I started. Please put out the fire I started within your lovely heart sayang.
+              </p>
+            </div>
+
+            <!-- CUSTOMIZE: Replace [WHAT I AM CHANGING GOING FORWARD] with concrete accountability -->
+            <div class="letter-placeholder">
+              <span class="letter-placeholder__tag">I am truly SORRY baby</span>
+              <p class="letter-paragraph">
+                Mommy, I know I was wrong in the first place for not being supportive. Please differentiate between me being protective and not supportive. Maybe I took things too far kot? was I...?
+              </p>
+            </div>
+
+            <p class="letter-paragraph letter-paragraph--closing">
+              You shouldn’t have had to carry the weight of my mistakes. I am genuinely
+              sorry for hurting you and for the trust I strained. I hope that you could still LOVE me again.
+            </p>
+
+            <!-- CUSTOMIZE: Replace [YOUR NAME] with your name -->
+            <p class="letter-signature">&mdash; Tarawan, Baby, Sayang & Anyih</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. TIMELINE / REFLECTIONS CARDS
+         4 chapters with 3 media slots each + personal reflection note.
+         Put photos/videos in assets/chapter-1/ .. assets/chapter-4/.
+         ========================================================= -->
+    <section class="section timeline-section" id="reflections" aria-labelledby="timeline-heading">
+      <div class="container">
+        <header class="section-intro reveal">
+          <span class="section-label">02 &mdash; Take my hand and let's start from the beginning, My Love <3</span>
+          <h2 class="section-heading" id="timeline-heading">
+            Two whole years, honestly remembered
+          </h2>
+          <p class="section-subtext">
+            Knowing you for more than 2 years before we even got here meant something real.
+            Anyih ada buat a few of chapters of polaroid untuk mommy kenang balik...I hope you like it, baby
+          </p>
+          <button type="button" class="text-action" id="toggle-all-cards">
+            Collapse all reflections
+          </button>
+        </header>
+
+        <ol class="timeline">
+          <!-- =======================================================
+               CHAPTER 1: Knowing each other
+               Folder: assets/chapter-1/
+               HOW TO SWAP PHOTO <-> VIDEO:
+               - Photo slot:
+                 <img src="assets/chapter-1/1.jpeg" alt="Description" loading="lazy" />
+               - Video slot:
+                 <video controls muted playsinline preload="metadata">
+                   <source src="assets/chapter-1/3.mp4" type="video/mp4" />
+                 </video>
+               ======================================================= -->
+          <li class="timeline-item reveal">
+            <div class="timeline-item__marker" aria-hidden="true"></div>
+            <article class="reflection-card" data-expanded="true">
+              <button
+                type="button"
+                class="reflection-card__trigger"
+                aria-expanded="true"
+              >
+                <div class="reflection-card__meta">
+                  <span class="reflection-card__phase">Chapter I &middot; From knowing each other to Talking Stage</span>
+                  <span class="reflection-card__icon" aria-hidden="true">+</span>
+                </div>
+                <h3 class="reflection-card__title">Before it was anything more</h3>
+                <p class="reflection-card__summary">
+                  <!-- CUSTOMIZE: Brief summary of when you first knew each other -->
+                  24th July 2025, the date we got to know each other. Since the beginning MyShu sayang, you never failed to tease me. The moment you gave me the stool to sit, thats when I knew i should try to pursue you (my baby). I am a man sayang, the way you looked at me when you felt cold, the way you talked to me when you were hungry and the way your voice sounded like when you feel the urge to poop. So fucking manja, anjeku shuhadah sayang.
+                </p>
+              </button>
+
+              <div class="reflection-card__details">
+                <div class="reflection-card__details-inner">
+                  <div class="chapter-media">
+                    <div class="chapter-media__header">
+                      <span class="chapter-media__label">Moments from this chapter</span>
+                      <span class="chapter-media__hint">Swipe &rarr;</span>
+                    </div>
+
+                    <div class="chapter-media__grid" data-lightbox-group="chapter-1">
+                      <!-- Slot 1 (Photo) — swap to <video> if needed -->
+                      <figure class="chapter-media__slot" data-media-type="image" data-caption="cincot of what I starred">
+                        <button type="button" class="chapter-media__open" aria-label="View Chapter 1 photo 1 larger">
+                          <img
+                            src="assets/chapter-1/1.jpeg"
+                            alt="Early memory photo 1"
+                            loading="lazy"
+                          />
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Photo</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-1/media-1.jpeg</span>
+                        </div>
+                      </figure>
+
+                      <!-- Slot 2 (Video) — swap to <img> if needed -->
+                      <figure class="chapter-media__slot" data-media-type="video" data-caption="messing around with the loml">
+                        <video controls muted playsinline preload="metadata">
+                          <source src="assets/chapter-1/3.mp4" type="video/mp4" />
+                        </video>
+                        <button type="button" class="chapter-media__expand" aria-label="Open Chapter 1 video larger" title="View larger">
+                          &#x26F6;
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Video</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-1/media-2.mp4</span>
+                        </div>
+                      </figure>
+
+                      <!-- Slot 3 (Photo) — swap to <video> if needed -->
+                      <figure class="chapter-media__slot" data-media-type="image" data-caption="I feel so 'proud' when you're willing to have a ride w me">
+                        <button type="button" class="chapter-media__open" aria-label="View Chapter 1 photo 3 larger">
+                          <img
+                            src="assets/chapter-1/2.jpeg"
+                            alt="Early memory photo 3"
+                            loading="lazy"
+                          />
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Photo</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-1/media-3.jpg</span>
+                        </div>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- Personal reflection note -->
+                  <div class="chapter-note">
+                    <p class="chapter-note__label">From me to you</p>
+                    <p class="chapter-note__body">
+                      <!-- CUSTOMIZE: Personal words to her about this chapter -->
+                      I like you since the beginning.....
+                    </p>
+                  </div>
+
+                  <div class="reflection-card__takeaway">
+                    <p class="reflection-card__lesson-label">What I carry from this</p>
+                    <p class="reflection-card__lesson">
+                      <!-- CUSTOMIZE: Lesson from this chapter -->
+                      I am so thakful to even had internship with you. I feel so <em>syok sendiri</em> that I could proudly say to my family who I liked. Maybe you were the one for me Shuhadah...Am i the one for you too?...babe.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- =======================================================
+               CHAPTER 2: The talking stage
+               Folder: assets/chapter-2/
+               ======================================================= -->
+          <li class="timeline-item reveal">
+            <div class="timeline-item__marker" aria-hidden="true"></div>
+            <article class="reflection-card" data-expanded="true">
+              <button
+                type="button"
+                class="reflection-card__trigger"
+                aria-expanded="true"
+              >
+                <div class="reflection-card__meta">
+                  <span class="reflection-card__phase">Chapter II &middot; She said yes</span>
+                  <span class="reflection-card__icon" aria-hidden="true">+</span>
+                </div>
+                <h3 class="reflection-card__title">Taking Baby Steps</h3>
+                <p class="reflection-card__summary">
+                  <!-- CUSTOMIZE: Memory from your talking stage -->
+                  Our very first time date ever. I was pissed for a while sebab you made me waited for almost 30 whole minutes haha. Everything was worth it. How funny I told my family it was just a preconvo but ended more than that. Oh MyShu sayang...I miss u Baby.
+              </button>
+
+              <div class="reflection-card__details">
+                <div class="reflection-card__details-inner">
+                  <div class="chapter-media">
+                    <div class="chapter-media__header">
+                      <span class="chapter-media__label">Moments from this chapter</span>
+                      <span class="chapter-media__hint">Swipe &rarr;</span>
+                    </div>
+
+                    <div class="chapter-media__grid" data-lightbox-group="chapter-2">
+                      <!-- Slot 1 (Photo) -->
+                      <figure class="chapter-media__slot" data-media-type="image" data-caption="our first time ever went on a date">
+                        <button type="button" class="chapter-media__open" aria-label="View Chapter 2 photo 1 larger">
+                          <img
+                            src="assets/chapter-2/1.jpeg"
+                            alt="Talking stage memory 1"
+                            loading="lazy"
+                          />
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Photo</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-2/media-1.jpg</span>
+                        </div>
+                      </figure>
+
+                      <!-- Slot 2 (Photo) -->
+                      <figure class="chapter-media__slot" data-media-type="image" data-caption="you look like mommies srs">
+                        <button type="button" class="chapter-media__open" aria-label="View Chapter 2 photo 2 larger">
+                          <img
+                            src="assets/chapter-2/3.jpeg"
+                            alt="Talking stage memory 2"
+                            loading="lazy"
+                          />
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Photo</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-2/media-2.jpg</span>
+                        </div>
+                      </figure>
+
+                      <!-- Slot 3 (Video) -->
+                      <figure class="chapter-media__slot" data-media-type="video" data-caption="I bought the cookie for us to share and we did">
+                        <video controls muted playsinline preload="metadata">
+                          <source src="assets/chapter-2/2.mp4" type="video/mp4" />
+                        </video>
+                        <button type="button" class="chapter-media__expand" aria-label="Open Chapter 2 video larger" title="View larger">
+                          &#x26F6;
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Video</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-2/media-3.mp4</span>
+                        </div>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- Personal reflection note -->
+                  <div class="chapter-note">
+                    <p class="chapter-note__label">A night in USM</p>
+                    <p class="chapter-note__body">
+                      <!-- CUSTOMIZE: Personal words to her about this chapter -->
+                      I can't believed that i man up to ask you, my girlfriend (what I thought who you were at that time lah) to go on a date with me. Idk bout you sayang but it feels so fucking quick how time flies pung pang dah nak maghrib when we went out from Queensbay. Only god knows what we did after...Might be appropriate but I am so thankful to tasted you My Love Shuhadah...Fuckkk it felt so good. Forgive me Sayang.
+                    </p>
+                  </div>
+
+                  <div class="reflection-card__takeaway">
+                    <p class="reflection-card__lesson-label">Our outcome from the date</p>
+                    <p class="reflection-card__lesson">
+                      <!-- CUSTOMIZE: Lesson from your talking stage -->
+                      26th October 2026, 3:23AM, the day Nur Shuhadah Binti Samsor said YES to be my G.I.R.L.F.R.I.E.N.D. I was astonished gila baby (aint no way I will carut sbb my gf taught me not to). Took you long enough noh haha tapi takpa worth the wait sirius!! I Love You, sayangku MyShu Masham?
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- =======================================================
+               CHAPTER 3: When we finally dated
+               Folder: assets/chapter-3/
+               ======================================================= -->
+          <li class="timeline-item reveal">
+            <div class="timeline-item__marker" aria-hidden="true"></div>
+            <article class="reflection-card" data-expanded="true">
+              <button
+                type="button"
+                class="reflection-card__trigger"
+                aria-expanded="true"
+              >
+                <div class="reflection-card__meta">
+                  <span class="reflection-card__phase">Chapter III &middot; The 2nd Date</span>
+                  <span class="reflection-card__icon" aria-hidden="true">+</span>
+                </div>
+                <h3 class="reflection-card__title">Lust took over us</h3>
+                <p class="reflection-card__summary">
+                  <!-- CUSTOMIZE: Honest reflection from when you started dating -->
+                  It started with the preconvo lah kan of course but what happened next? :3... You gave me the chance to feel like what it's like to be YOUR man. Let me win your heart again, My Love...
+                </p>
+              </button>
+
+              <div class="reflection-card__details">
+                <div class="reflection-card__details-inner">
+                  <div class="chapter-media">
+                    <div class="chapter-media__header">
+                      <span class="chapter-media__label">Moments from this chapter</span>
+                      <span class="chapter-media__hint">Swipe &rarr;</span>
+                    </div>
+
+                    <div class="chapter-media__grid" data-lightbox-group="chapter-3">
+                      <!-- Slot 1 (Photo) -->
+                      <figure class="chapter-media__slot" data-media-type="image" data-caption="prented to give you flowers so that I know how to do it fr next time">
+                        <button type="button" class="chapter-media__open" aria-label="View Chapter 3 photo 1 larger">
+                          <img
+                            src="assets/chapter-3/1.jpeg"
+                            alt="Dating memory 1"
+                            loading="lazy"
+                          />
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Photo</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-3/media-1.jpg</span>
+                        </div>
+                      </figure>
+
+                      <!-- Slot 2 (Video) -->
+                      <figure class="chapter-media__slot" data-media-type="video" data-caption="the moment when we stopped for you to take a sip of a cancer tool">
+                        <video controls muted playsinline preload="metadata">
+                          <source src="assets/chapter-3/2.mp4" type="video/mp4" />
+                        </video>
+                        <button type="button" class="chapter-media__expand" aria-label="Open Chapter 3 video larger" title="View larger">
+                          &#x26F6;
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Video</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-3/media-2.mp4</span>
+                        </div>
+                      </figure>
+
+                      <!-- Slot 3 (Photo) -->
+                      <figure class="chapter-media__slot" data-media-type="image" data-caption="I laughed and felt so wanted by this 'masterpiece'">
+                        <button type="button" class="chapter-media__open" aria-label="View Chapter 3 photo 3 larger">
+                          <img
+                            src="assets/chapter-3/3.jpeg"
+                            alt="Dating memory 3"
+                            loading="lazy"
+                          />
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Photo</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-3/media-3.jpg</span>
+                        </div>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- Personal reflection note -->
+                  <div class="chapter-note">
+                    <p class="chapter-note__label">Disneyland</p>
+                    <p class="chapter-note__body">
+                      <!-- CUSTOMIZE: Personal words to her about this chapter -->
+                       I felt so relieved sayang when we got the chance to be together...just US. Dined at mee tarik made me feel loved and I just can't seem to take my eyes off you sayangku. You lighted the spark of lust at the restaurant's toilet and I lighted the spark of love for your cigarette. It was LOVE and LUST that took over us that night. I didn't regret what we did in the back of that alley. I have tasted eveything that I wanted the whole time. I miss them, your whole body and soul Shuhadah I want more. How I wish to make you mine sayangku MyShu.</p>
+                  </div>
+
+                  <div class="reflection-card__takeaway">
+                    <p class="reflection-card__lesson-label">I should do better</p>
+                    <p class="reflection-card__lesson">
+                      <!-- CUSTOMIZE: Lesson from dating -->
+                      I felt so sorry that it was just a 'quickie'. Maybe I should've chosen a better spot or was it ever a wrong decision by us?
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <!-- =======================================================
+               CHAPTER 4: What stays with me
+               Folder: assets/chapter-4/
+               ======================================================= -->
+          <li class="timeline-item reveal">
+            <div class="timeline-item__marker" aria-hidden="true"></div>
+            <article class="reflection-card" data-expanded="true">
+              <button
+                type="button"
+                class="reflection-card__trigger"
+                aria-expanded="true"
+              >
+                <div class="reflection-card__meta">
+                  <span class="reflection-card__phase">Chapter IV &middot; What stays with me</span>
+                  <span class="reflection-card__icon" aria-hidden="true">+</span>
+                </div>
+                <h3 class="reflection-card__title">Sweetest Moments</h3>
+                <p class="reflection-card__summary">
+                  <!-- CUSTOMIZE: What you learned from this whole season -->
+                  It was just an excuse for me to go on a date with you baby...I told you I never regret for the things I've done and this was included too. Accept my apology MyShu sayang.
+                </p>
+              </button>
+
+              <div class="reflection-card__details">
+                <div class="reflection-card__details-inner">
+                  <div class="chapter-media">
+                    <div class="chapter-media__header">
+                      <span class="chapter-media__label">Moments from this chapter</span>
+                      <span class="chapter-media__hint">Swipe &rarr;</span>
+                    </div>
+
+                    <div class="chapter-media__grid" data-lightbox-group="chapter-4">
+                      <!-- Slot 1 (Photo) -->
+                      <figure class="chapter-media__slot" data-media-type="image" data-caption="never felt so submissive and loved before">
+                        <button type="button" class="chapter-media__open" aria-label="View Chapter 4 photo 1 larger">
+                          <img
+                            src="assets/chapter-4/1.jpeg"
+                            alt="Recent memory 1"
+                            loading="lazy"
+                          />
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Photo</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-4/media-1.jpg</span>
+                        </div>
+                      </figure>
+
+                      <!-- Slot 2 (Photo) -->
+                      <figure class="chapter-media__slot" data-media-type="image" data-caption="I just felt like doing 'this' haha">
+                        <button type="button" class="chapter-media__open" aria-label="View Chapter 4 photo 2 larger">
+                          <img
+                            src="assets/chapter-4/3.jpeg"
+                            alt="Recent memory 2"
+                            loading="lazy"
+                          />
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Photo</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-4/media-2.jpg</span>
+                        </div>
+                      </figure>
+
+                      <!-- Slot 3 (Video) -->
+                      <figure class="chapter-media__slot" data-media-type="video" data-caption="every time we kissed, brought us closer">
+                        <video controls muted playsinline preload="metadata">
+                          <source src="assets/chapter-4/2.mp4" type="video/mp4" />
+                        </video>
+                        <button type="button" class="chapter-media__expand" aria-label="Open Chapter 4 video larger" title="View larger">
+                          &#x26F6;
+                        </button>
+                        <div class="chapter-media__placeholder" aria-hidden="true">
+                          <span class="chapter-media__placeholder-type">Video</span>
+                          <span class="chapter-media__placeholder-path">assets/chapter-4/media-3.mp4</span>
+                        </div>
+                      </figure>
+                    </div>
+                  </div>
+
+                  <!-- Personal reflection note -->
+                  <div class="chapter-note">
+                    <p class="chapter-note__label">Our road trip</p>
+                    <p class="chapter-note__body">
+                      <!-- CUSTOMIZE: Personal words to her about this chapter -->
+                      Bringing you home was just an excuse. Oh Baby we're so silly, we still do. Oh my Sayang I enjoyed what we did at my house. How I wish to spend more time together in my own room My Love. I was lovely glad that we spent more time in the Aman Central before heading to my friend's. The journey felt like something straight from Katy Perry's music video; "Think we kissed but I forgot". No regret at all behind that funny kiss in front of your Abah. MyShu ooo MyShu.
+                    </p>
+                  </div>
+
+                  <div class="reflection-card__takeaway">
+                    <p class="reflection-card__lesson-label">Are you seeing what i am seeing, myshu?</p>
+                    <p class="reflection-card__lesson">
+                      <!-- CUSTOMIZE: Final personal takeaway -->
+                      We cruised the road trip with LESS LUST and MORE LOVE but wait it's POSSIBLE noh?! There it is sayang, we can love with less lust sebab there will be no love without lust.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. INTERACTIVE "NO PRESSURE" RESPONSE SECTION
+         Low-pressure options with calm, zero-guilt acknowledgments.
+         ========================================================= -->
+    <section class="section response-section" id="response" aria-labelledby="response-heading">
+      <div class="container">
+        <div class="response-card reveal">
+          <span class="section-label">03 &mdash; I need you myshu mashammm</span>
+          <h2 class="section-heading" id="response-heading">
+            Take your time sayang, as long as you need...
+          </h2>
+          <p class="response-card__intro">
+            I am very truly sangat2 ketat2 sorry for what I said, how I behaved, the way I talked and my tone before. Anyih harap sangat that Mommy could forgive me. You don’t owe me answers right away or at all. Anyih ready for whatever you want/have to say mommy. Bismillah.
+          </p>
+
+          <div class="response-options" role="group" aria-label="Low-pressure response options">
+            <button
+              type="button"
+              class="response-btn"
+              data-choice="time"
+              aria-pressed="false"
+            >
+              Mommy need more time
+            </button>
+
+            <button
+              type="button"
+              class="response-btn"
+              data-choice="talk"
+              aria-pressed="false"
+            >
+              Let’s talk, Mommy dah ready
+            </button>
+
+            <button
+              type="button"
+              class="response-btn"
+              data-choice="thanks"
+              aria-pressed="false"
+            >
+              Mommy had enough of Anyih
+            </button>
+          </div>
+
+          <div
+            class="response-acknowledgment"
+            id="response-acknowledgment"
+            aria-live="polite"
+            hidden
+          >
+            <p class="response-acknowledgment__title" id="ack-title"></p>
+            <p class="response-acknowledgment__body" id="ack-body"></p>
+          </div>
+        </div>
+
+        <!-- =======================================================
+             FULL-WIDTH FAMILY PHOTO
+             CUSTOMIZE: Place your photo at assets/family-photo.jpg
+             (or swap src below to your exact filename/extension).
+             ======================================================= -->
+        <div class="response-family reveal" data-lightbox-group="family">
+          <figure
+            class="family-photo-slot"
+            data-media-type="image"
+            data-caption="One day we can recreate this on our very own bridal dais. InsyAllah."
+          >
+            <button
+              type="button"
+              class="family-photo__open"
+              aria-label="View family photo larger"
+            >
+              <img
+                src="assets/chapter-1/us all.jpeg"
+                alt="Our family photo"
+                loading="lazy"
+              />
+            </button>
+            <div class="chapter-media__placeholder" aria-hidden="true">
+              <span class="chapter-media__placeholder-type">Family Photo</span>
+              <span class="chapter-media__placeholder-path">assets/family-photo.jpg</span>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <button type="button" class="footer-reread-btn" data-scroll-top>
+        &uarr; Take my hand and let's explore again, sayangku Shuhadah
+      </button>
+      <!-- CUSTOMIZE: Optional small footer note -->
+      <p>Made quietly for my Baby. Take care Sayang.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for viewing chapter photos/videos clearly on mobile & desktop -->
+  <div
+    class="media-lightbox"
+    id="media-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-caption"
+    hidden
+  >
+    <div class="media-lightbox__backdrop" data-lightbox-close></div>
+    <div class="media-lightbox__dialog">
+      <button
+        type="button"
+        class="media-lightbox__close"
+        id="lightbox-close"
+        aria-label="Close media viewer"
+      >
+        &times;
+      </button>
+
+      <div class="media-lightbox__stage" id="lightbox-stage"></div>
+
+      <div class="media-lightbox__footer">
+        <button
+          type="button"
+          class="media-lightbox__nav"
+          id="lightbox-prev"
+          aria-label="Previous item"
+        >
+          &larr; Prev
+        </button>
+        <p class="media-lightbox__caption" id="lightbox-caption"></p>
+        <button
+          type="button"
+          class="media-lightbox__nav"
+          id="lightbox-next"
+          aria-label="Next item"
+        >
+          Next &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
